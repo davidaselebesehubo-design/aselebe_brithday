@@ -1,88 +1,886 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10172b">
-<title>Aselebe Birthday Celebration | Get Your Ticket</title>
-<style>
-:root{--navy:#10172b;--navy2:#182440;--gold:#e8bd62;--cream:#fffaf0;--muted:#c7cbd5}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--navy);color:white;line-height:1.55}
-.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 16px;background:radial-gradient(circle at 50% 0%,#344365 0,#182440 38%,#10172b 78%)}
-.wrap{width:min(760px,100%);text-align:center}
-.kicker{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:700}
-h1{font-family:Georgia,serif;font-size:clamp(38px,8vw,70px);line-height:1.05;margin:14px 0;color:#fff4d8}
-.sub{color:var(--muted);font-size:17px;margin:0 auto 24px;max-width:540px}
-.ticket{position:relative;margin:28px auto;background:linear-gradient(135deg,#fff9e9,#f0dcae);color:#172039;border-radius:18px;padding:28px 24px;max-width:560px;box-shadow:0 20px 60px #0006;border:2px solid var(--gold)}
-.ticket:before,.ticket:after{content:"";position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:#1a2540;transform:translateY(-50%)}
-.ticket:before{left:-13px}.ticket:after{right:-13px}
-.ticket-label{font-size:11px;letter-spacing:3px;color:#866322;font-weight:bold}
-.price{font-family:Georgia,serif;font-size:42px;font-weight:bold;margin:8px 0;color:#182440}
-.details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-.detail{border-top:1px solid #d7c28f;padding-top:10px}.detail b{display:block;font-size:12px;color:#7a5b22}.detail span{font-weight:700;font-size:14px}
-.panel{background:#fff;color:#1b2540;border-radius:18px;padding:24px;text-align:left;margin:24px auto;max-width:560px}
-.panel h2{font-family:Georgia,serif;margin:0 0 8px;font-size:25px}.panel p{margin:6px 0;color:#4b5364}
-.bank{background:#f7f2e6;border:1px solid #e7d6ad;border-radius:12px;padding:16px;margin:16px 0}
-.bank strong{display:block;font-size:19px;letter-spacing:.5px}.bank .acct{font-size:25px;color:#142344;font-weight:800;letter-spacing:1px}
-label{display:block;font-weight:700;margin:14px 0 6px}input{width:100%;padding:14px;border:1px solid #cbd0d9;border-radius:9px;font-size:16px}
-button{width:100%;border:0;border-radius:10px;padding:15px 18px;background:#162440;color:#fff;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px}
-button:hover{background:#263b64}.note{font-size:13px!important;color:#626b7a!important}.steps{padding-left:20px;color:#424b5c}.steps li{margin:7px 0}
-footer{text-align:center;color:#aeb7c8;font-size:12px;padding:8px 12px 30px}
-@media(max-width:520px){.details{grid-template-columns:1fr}.detail{display:flex;justify-content:space-between;text-align:left}.ticket{padding:24px 18px}.panel{padding:20px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a32">
+  <title>Aselebe Birthday Celebration | Free Ticket</title>
+  <style>
+    :root {
+      --bg-dark: #0d162b;
+      --navy: #101a32;
+      --navy-card: #192744;
+      --text-ink: #17223b;
+      --text-panel: #1b2740;
+      --text-muted: #566078;
+      --gold: #d9b56b;
+      --gold-light: #f0d394;
+      --cream: #fff9ec;
+      --green: #1b654d;
+      --green-soft: #e8f3ed;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-dark);
+      color: #ffffff;
+      font: 16px/1.55 Arial, sans-serif;
+    }
+
+    /* Layout */
+    .hero {
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+      background: radial-gradient(ellipse at 50% 0%, #34476c, #1b2a49 42%, var(--bg-dark) 82%);
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .container-narrow {
+      max-width: 800px;
+      margin: 20px auto;
+    }
+
+    /* Navigation & Hero Header */
+    .site-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0 35px;
+    }
+
+    .brand {
+      font: 20px Georgia, serif;
+      letter-spacing: 1px;
+    }
+
+    .date-pill {
+      border: 1px solid rgba(217, 181, 107, 0.53);
+      color: #f1d89f;
+      border-radius: 30px;
+      padding: 7px 12px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .hero-header {
+      text-align: center;
+      padding: 22px 0;
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      letter-spacing: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font: clamp(42px, 8vw, 76px)/1 Georgia, serif;
+      color: #fff6e3;
+      margin: 18px 0;
+    }
+
+    .hero-header p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: #d1d8e5;
+    }
+
+    .ornament {
+      color: var(--gold);
+      letter-spacing: 12px;
+      margin: 18px 0;
+    }
+
+    /* Event Invitation Card */
+    .event-card {
+      background: linear-gradient(125deg, #fff9ed, #f0dfb8);
+      color: var(--text-ink);
+      border: 1px solid #e5c982;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.38);
+    }
+
+    .event-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #dfc995;
+      padding-bottom: 14px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: #86652b;
+    }
+
+    .badge-free {
+      background: #1c684d;
+      color: #ffffff;
+      border-radius: 30px;
+      padding: 6px 12px;
+      letter-spacing: 1px;
+    }
+
+    .price {
+      text-align: center;
+      font: 42px Georgia, serif;
+      color: #1b6049;
+      margin: 15px 0 0;
+    }
+
+    .price-caption {
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: #65705f;
+    }
+
+    .event-details {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .event-details small {
+      display: block;
+      color: #8b6a2d;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .event-details b {
+      font-size: 14px;
+    }
+
+    /* Form & Info Columns */
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background: #ffffff;
+      color: var(--text-panel);
+      border-radius: 17px;
+      padding: 23px;
+    }
+
+    .panel h2 {
+      font: 26px Georgia, serif;
+      margin: 0 0 7px;
+    }
+
+    .intro {
+      color: #647087;
+      font-size: 14px;
+      margin: 0 0 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      margin: 13px 0 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #d4d9e2;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+
+    input:focus {
+      outline: 2px solid var(--gold);
+      outline-offset: 1px;
+      border-color: var(--text-ink);
+    }
+
+    button {
+      border: 0;
+      border-radius: var(--radius-sm);
+      padding: 14px 17px;
+      background: var(--green);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.94;
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 17px;
+    }
+
+    .steps {
+      padding-left: 19px;
+      color: #4e5b70;
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .steps li {
+      margin: 9px 0;
+    }
+
+    .note {
+      background: #f6f1e6;
+      border: 1px solid #eadbb8;
+      padding: 13px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 16px;
+    }
+
+    /* Generated Ticket */
+    .ticket {
+      display: none;
+      background: #ffffff;
+      color: var(--text-ink);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .ticket.is-visible {
+      display: block;
+    }
+
+    .ticket-inner {
+      border: 2px dashed #c8a65d;
+      border-radius: var(--radius-md);
+      padding: 22px;
+      text-align: center;
+      background: #fffaf0;
+    }
+
+    .ticket-eyebrow {
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: #8a682b;
+    }
+
+    .ticket-inner h2 {
+      font: 30px Georgia, serif;
+      margin: 8px 0;
+    }
+
+    .guest-name {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+
+    .ticket-code {
+      display: inline-block;
+      background: var(--green-soft);
+      color: #17634a;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font: 700 19px/1.2 monospace;
+      letter-spacing: 2px;
+    }
+
+    .ticket-meta {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+
+    .ticket-disclaimer {
+      font-size: 12px;
+      color: #657087;
+      margin: 18px 0 0;
+    }
+
+    .ticket-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .ticket-actions button {
+      flex: 1;
+      background: var(--navy-card);
+    }
+
+    .ticket-status {
+      color: #17634a;
+      font-size: 13px;
+      margin: 10px 0 0;
+      min-height: 1.2em;
+    }
+
+    /* Scroll reveal (enabled by JavaScript when supported) */
+    body.has-scroll-reveal .scroll-reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+
+    body.has-scroll-reveal .scroll-reveal.is-in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .site-footer {
+      text-align: center;
+      color: #aeb8ca;
+      font-size: 12px;
+      margin-top: 22px;
+    }
+
+    /* Responsive */
+    @media (max-width: 650px) {
+      .columns,
+      .event-details {
+        grid-template-columns: 1fr;
+      }
+
+      .event-top {
+        flex-wrap: wrap;
+        gap: 10px;
+        letter-spacing: 1.5px;
+      }
+
+      .event-top > span:first-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .badge-free {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        padding: 6px 11px;
+      }
+
+      .event-details > div {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid #dfc995;
+        padding-bottom: 8px;
+      }
+
+      .event-card {
+        padding: 18px;
+      }
+
+      .ticket-actions {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero {
+        padding-right: 12px;
+        padding-left: 12px;
+      }
+
+      .event-card {
+        padding: 16px;
+      }
+
+      .event-top {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .event-top > span:first-child {
+        font-size: 10px;
+      }
+
+      .event-details > div {
+        display: grid;
+        grid-template-columns: 54px minmax(0, 1fr);
+        gap: 8px;
+        align-items: start;
+      }
+
+      .event-details b {
+        overflow-wrap: anywhere;
+        text-align: right;
+      }
+
+      .ticket-inner {
+        padding: 16px 12px;
+      }
+
+      .ticket-eyebrow {
+        letter-spacing: 1px;
+        overflow-wrap: anywhere;
+      }
+
+      .ticket-code {
+        max-width: 100%;
+        font-size: 16px;
+        letter-spacing: 1px;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.has-scroll-reveal .scroll-reveal {
+        transition: none;
+        transform: none;
+      }
+    }
+
+    /* Print */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .site-nav,
+      .hero-header,
+      .event-card,
+      .columns,
+      .site-footer,
+      .ticket-actions,
+      .ticket-status {
+        display: none !important;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 0;
+        background: none;
+      }
+
+      .ticket.is-visible {
+        display: block;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
 </head>
 <body>
-<main class="hero">
-<div class="wrap">
-<div class="kicker">YOU ARE INVITED</div>
-<h1>Aselebe's Birthday<br>Celebration</h1>
-<p class="sub">Join us as we celebrate a special day filled with joy, love and wonderful memories.</p>
-<section class="ticket" aria-label="Event ticket details">
-<div class="ticket-label">OFFICIAL CELEBRATION ENTRY</div>
-<div class="price">₦5,000</div>
-<div class="details">
-<div class="detail"><b>DATE</b><span>25 December 2026</span></div>
-<div class="detail"><b>TIME</b><span>11:00 AM</span></div>
-<div class="detail"><b>VENUE</b><span>Aselebe Compound</span></div>
-</div>
-</section>
-<section class="panel">
-<h2>Get your entry ticket</h2>
-<p>Pay ₦5,000 by bank transfer using the details below. Then send your payment receipt on WhatsApp for manual confirmation.</p>
-<div class="bank">
-<p><b>Bank</b> Kuda</p>
-<p><b>Account name</b> Sehubo Aselebe</p>
-<p class="acct">2085683246</p>
-<p class="note">Please confirm the account name and amount in your banking app before making payment.</p>
-</div>
-<form id="ticketForm">
-<label for="guest">Your full name</label>
-<input id="guest" name="guest" autocomplete="name" placeholder="Enter your full name" required>
-<label for="phone">Your phone number</label>
-<input id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="Enter your phone number" required>
-<button type="submit">Send payment details on WhatsApp</button>
-</form>
-<p class="note">Your ticket is not confirmed by submitting this form. It will only be issued after the payment has been checked by the event organiser.</p>
-<h2 style="margin-top:24px">How it works</h2>
-<ol class="steps">
-<li>Transfer ₦5,000 to the Kuda account shown above.</li>
-<li>Enter your name and phone number, then tap the WhatsApp button.</li>
-<li>Send your bank payment receipt in the WhatsApp chat.</li>
-<li>Wait for the organiser to verify your payment and send your ticket.</li>
-</ol>
-</section>
-</div>
-</main>
-<footer>ASELEBE BIRTHDAY CELEBRATION · 25 DECEMBER 2026</footer>
-<script>
-document.getElementById('ticketForm').addEventListener('submit', function(e){
-  e.preventDefault();
-  const name=document.getElementById('guest').value.trim();
-  const phone=document.getElementById('phone').value.trim();
-  if(!name || !phone) return;
-  const message=`Hello, I want to get a ticket for Aselebe's Birthday Celebration.\\nName: ${name}\\nPhone: ${phone}\\nTicket price: ₦5,000\\nI will send my payment receipt here for verification.`;
-  window.open('https://wa.me/2347026146118?text='+encodeURIComponent(message),'_blank');
-});
+  <main class="hero">
+    <div class="wrap">
+      <nav class="site-nav" aria-label="Event header">
+        <div class="brand">ASELEBE CELEBRATION</div>
+        <div class="date-pill">25 · 12 · 2026</div>
+      </nav>
+
+      <header class="hero-header">
+        <div class="eyebrow">A SPECIAL DAY · A BEAUTIFUL CELEBRATION</div>
+        <h1>It's All About<br>Aselebe!</h1>
+        <div class="ornament" aria-hidden="true">✦ ✧ ✦</div>
+        <p>Come celebrate our beloved Dad with family, friends and well-wishers. Your presence will make the day even more special.</p>
+      </header>
+
+      <section class="event-card container-narrow" aria-label="Event details">
+        <div class="event-top">
+          <span>OFFICIAL EVENT INVITATION</span>
+          <span class="badge-free">FREE ENTRY</span>
+        </div>
+        <div class="price">FREE</div>
+        <div class="price-caption">YOUR CELEBRATION TICKET</div>
+        <div class="event-details">
+          <div><small>DATE</small><b>Friday, 25 December 2026</b></div>
+          <div><small>TIME</small><b>11:00 AM</b></div>
+          <div><small>VENUE</small><b>Aselebe Compound, Apa, Badagry West</b></div>
+        </div>
+      </section>
+
+      <div class="columns container-narrow">
+        <section class="panel" aria-labelledby="form-heading">
+          <h2 id="form-heading">Get your free ticket</h2>
+          <p class="intro">Enter your details below. Your entry ticket will be created instantly.</p>
+          <form id="ticketForm">
+            <label for="guest">Full name</label>
+            <input id="guest" name="guest" autocomplete="name" placeholder="Enter your full name" maxlength="70" required>
+
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="Enter your phone number" maxlength="20" required>
+
+            <button class="btn-submit" type="submit">Generate My Free Ticket</button>
+          </form>
+          <div class="note">No payment is required. Save or print your ticket and present it at the entrance.</div>
+        </section>
+
+        <section class="panel" aria-labelledby="info-heading">
+          <h2 id="info-heading">We look forward to seeing you</h2>
+          <p class="intro">A day of gratitude, joy and special memories with the people who matter.</p>
+          <ol class="steps">
+            <li>Enter your name and phone number.</li>
+            <li>Tap <b>Generate My Free Ticket</b>.</li>
+            <li>Save or print the ticket displayed.</li>
+            <li>Present it when you arrive.</li>
+          </ol>
+          <div class="note">
+            <b>Need assistance?</b><br>
+            Contact the organiser on WhatsApp: 08033795670.
+          </div>
+        </section>
+      </div>
+
+      <section id="ticket" class="ticket container-narrow" aria-live="polite">
+        <div class="ticket-inner">
+          <div class="ticket-eyebrow">ASELEBE'S BIRTHDAY CELEBRATION · COMPLIMENTARY ADMISSION</div>
+          <h2>ADMIT ONE</h2>
+          <div id="ticketGuest" class="guest-name"></div>
+          <div id="ticketCode" class="ticket-code"></div>
+          <div class="ticket-meta">
+            <span><b>DATE</b><br>25 December 2026</span>
+            <span><b>TIME</b><br>11:00 AM</span>
+            <span><b>VENUE</b><br>Aselebe Compound</span>
+          </div>
+          <p class="ticket-disclaimer">FREE ENTRY · Please present this ticket at the entrance.</p>
+        </div>
+
+        <div class="ticket-actions">
+  <button type="button" id="saveImageBtn">Save Ticket as Image</button>
+  <button type="button" id="shareTicketBtn">Share Ticket</button>
+  <button type="button" id="printTicketBtn">Print</button>
+        </div>
+        <p id="status" class="ticket-status"></p>
+      </section>
+
+      <footer class="site-footer">WITH LOVE · ASELEBE FAMILY · 25 DECEMBER 2026</footer>
+    </div>
+  </main>
+
+  <script>
+  (() => {
+    const form = document.getElementById('ticketForm');
+    const guestInput = document.getElementById('guest');
+    const phoneInput = document.getElementById('phone');
+    const ticketSection = document.getElementById('ticket');
+    const ticketGuest = document.getElementById('ticketGuest');
+    const ticketCode = document.getElementById('ticketCode');
+    const statusEl = document.getElementById('status');
+    const saveImageBtn = document.getElementById('saveImageBtn');
+    const shareBtn = document.getElementById('shareTicketBtn');
+    const printBtn = document.getElementById('printTicketBtn');
+
+    let currentTicket = null;
+
+    const revealElements = document.querySelectorAll('.event-card, .panel, #ticket, .site-footer');
+    revealElements.forEach((element) => element.classList.add('scroll-reveal'));
+
+    if ('IntersectionObserver' in window) {
+      document.body.classList.add('has-scroll-reveal');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealElements.forEach((element) => revealObserver.observe(element));
+    } else {
+      revealElements.forEach((element) => element.classList.add('is-in-view'));
+    }
+
+    function generateTicketCode() {
+      const bytes = new Uint8Array(4);
+      if (window.crypto?.getRandomValues) {
+        window.crypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < bytes.length; i += 1) {
+          bytes[i] = Math.floor(Math.random() * 256);
+        }
+      }
+      const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+      return `ASE-${hex.toUpperCase()}`;
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let currentY = y;
+
+      for (let i = 0; i < words.length; i += 1) {
+        const testLine = line ? `${line} ${words[i]}` : words[i];
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          ctx.fillText(line, x, currentY);
+          line = words[i];
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, x, currentY);
+      return currentY;
+    }
+
+    function createTicketImageBlob(ticket) {
+      return new Promise((resolve, reject) => {
+        const width = 1080;
+        const height = 1350;
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+
+        // Deep navy background gradient
+        const bg = ctx.createRadialGradient(width / 2, 120, 60, width / 2, 420, 1050);
+        bg.addColorStop(0, '#34476c');
+        bg.addColorStop(0.45, '#1b2a49');
+        bg.addColorStop(1, '#0d162b');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, width, height);
+
+        // Top branding
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#f0d394';
+        ctx.font = 'bold 26px Arial, sans-serif';
+        ctx.fillText('ASELEBE BIRTHDAY CELEBRATION', width / 2, 120);
+
+        ctx.fillStyle = '#fff6e3';
+        ctx.font = '64px Georgia, serif';
+        ctx.fillText("It's All About Aselebe!", width / 2, 200);
+
+        // Cream ticket card
+        const cardX = 76;
+        const cardY = 260;
+        const cardW = width - cardX * 2;
+        const cardH = 920;
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+        ctx.shadowBlur = 45;
+        ctx.shadowOffsetY = 20;
+        drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 36);
+        ctx.fillStyle = '#fffaf0';
+        ctx.fill();
+        ctx.restore();
+
+        // Gold dashed inner border
+        ctx.save();
+        drawRoundedRect(ctx, cardX + 28, cardY + 28, cardW - 56, cardH - 56, 26);
+        ctx.setLineDash([14, 10]);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#c8a65d';
+        ctx.stroke();
+        ctx.restore();
+
+        // Ticket header
+        ctx.fillStyle = '#8a682b';
+        ctx.font = 'bold 22px Arial, sans-serif';
+        ctx.fillText('OFFICIAL EVENT INVITATION · COMPLIMENTARY ADMISSION', width / 2, cardY + 110);
+
+        ctx.fillStyle = '#17223b';
+        ctx.font = '68px Georgia, serif';
+        ctx.fillText('ADMIT ONE', width / 2, cardY + 205);
+
+        // Free badge
+        drawRoundedRect(ctx, width / 2 - 140, cardY + 240, 280, 56, 28);
+        ctx.fillStyle = '#1c684d';
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 24px Arial, sans-serif';
+        ctx.fillText('FREE ENTRY', width / 2, cardY + 276);
+
+        // Guest name
+        ctx.fillStyle = '#657087';
+        ctx.font = 'bold 20px Arial, sans-serif';
+        ctx.fillText('GUEST NAME', width / 2, cardY + 375);
+
+        ctx.fillStyle = '#17223b';
+        ctx.font = 'bold 50px Arial, sans-serif';
+        const afterNameY = wrapText(ctx, ticket.name, width / 2, cardY + 435, cardW - 140, 58);
+
+        // Ticket code pill
+        const codeY = Math.max(afterNameY + 55, cardY + 520);
+        const codeText = ticket.code;
+        drawRoundedRect(ctx, width / 2 - 220, codeY, 440, 86, 18);
+        ctx.fillStyle = '#e8f3ed';
+        ctx.fill();
+        ctx.fillStyle = '#17634a';
+        ctx.font = 'bold 42px monospace';
+        ctx.fillText(codeText, width / 2, codeY + 57);
+
+        // Divider
+        const divY = codeY + 135;
+        ctx.beginPath();
+        ctx.moveTo(cardX + 80, divY);
+        ctx.lineTo(cardX + cardW - 80, divY);
+        ctx.strokeStyle = '#dfc995';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Date / Time / Venue
+        const metaY = divY + 58;
+        ctx.fillStyle = '#8b6a2d';
+        ctx.font = 'bold 20px Arial, sans-serif';
+        ctx.fillText('DATE', width / 2, metaY);
+        ctx.fillStyle = '#17223b';
+        ctx.font = 'bold 30px Arial, sans-serif';
+        ctx.fillText('Friday, 25 December 2026  ·  11:00 AM', width / 2, metaY + 42);
+
+        ctx.fillStyle = '#8b6a2d';
+        ctx.font = 'bold 20px Arial, sans-serif';
+        ctx.fillText('VENUE', width / 2, metaY + 102);
+        ctx.fillStyle = '#17223b';
+        ctx.font = 'bold 28px Arial, sans-serif';
+        ctx.fillText('Aselebe Compound, Apa, Badagry West', width / 2, metaY + 142);
+
+        // Footer note
+        ctx.fillStyle = '#aeb8ca';
+        ctx.font = '24px Arial, sans-serif';
+        ctx.fillText('Please present this ticket image at the entrance.', width / 2, 1265);
+        ctx.font = 'bold 22px Arial, sans-serif';
+        ctx.fillStyle = '#d9b56b';
+        ctx.fillText('WITH LOVE · ASELEBE FAMILY · 07026146118', width / 2, 1305);
+
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error('Could not generate ticket image.'));
+        }, 'image/png');
+      });
+    }
+
+    function formatShareText(ticket) {
+      return [
+        'Aselebe Birthday Celebration — FREE ENTRY',
+        `Name: ${ticket.name}`,
+        `Ticket code: ${ticket.code}`,
+        '25 December 2026 · 11:00 AM',
+        'Aselebe Compound, Apa, Badagry West'
+      ].join('\n');
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const name = guestInput.value.trim();
+      const phone = phoneInput.value.trim();
+      if (!name || !phone) return;
+
+      currentTicket = {
+        name,
+        phone,
+        code: generateTicketCode()
+      };
+
+      ticketGuest.textContent = currentTicket.name;
+      ticketCode.textContent = currentTicket.code;
+      ticketSection.classList.add('is-visible');
+      statusEl.textContent = 'Your free ticket is ready! Tap "Save Ticket as Image" to download it to your phone.';
+      ticketSection.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    saveImageBtn.addEventListener('click', async () => {
+      if (!currentTicket) return;
+      saveImageBtn.disabled = true;
+      statusEl.textContent = 'Creating ticket image...';
+
+      try {
+        const blob = await createTicketImageBlob(currentTicket);
+        const filename = `Aselebe-Ticket-${currentTicket.code}.png`;
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        statusEl.textContent = 'Ticket image saved! Check your phone Downloads or Gallery.';
+      } catch {
+        statusEl.textContent = 'Could not save automatically. Please take a screenshot or tap Print.';
+      } finally {
+        saveImageBtn.disabled = false;
+      }
+    });
+
+    shareBtn.addEventListener('click', async () => {
+      if (!currentTicket) return;
+      const shareText = formatShareText(currentTicket);
+
+      try {
+        const blob = await createTicketImageBlob(currentTicket);
+        const file = new File([blob], `Aselebe-Ticket-${currentTicket.code}.png`, { type: 'image/png' });
+
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: 'Aselebe Birthday Ticket',
+            text: shareText,
+            files: [file]
+          });
+          return;
+        }
+      } catch {
+        // Fall through to text share / clipboard
+      }
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Aselebe Birthday Ticket', text: shareText });
+          return;
+        } catch {
+          // User canceled or share failed
+        }
+      }
+
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(shareText);
+          statusEl.textContent = 'Ticket details copied. Paste them to share.';
+        } catch {
+          statusEl.textContent = 'Unable to share automatically. Use "Save Ticket as Image" instead.';
+        }
+      }
+    });
+
+    printBtn.addEventListener('click', () => {
+      if (!currentTicket) return;
+      window.print();
+    });
+  })();
 </script>
 </body>
 </html>
